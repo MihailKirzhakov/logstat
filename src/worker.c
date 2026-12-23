@@ -164,7 +164,7 @@ static void *worker_main(void *arg)
         }
     }
 
-    FREE_AND_NULL(buf);
+    FREE(buf);
     return NULL;
 }
 
@@ -227,7 +227,7 @@ static int run_workers(shared_ctx *sh, worker_ctx *workers, unsigned nthreads)
         }
     }
 
-    FREE_AND_NULL(tids);
+    FREE(tids);
     return rc;
 }
 
@@ -241,7 +241,7 @@ int process_files(const file_list *files, unsigned nthreads, log_stats *total)
         return -1;
     }
     if (sh.ntasks == 0) {
-        FREE_AND_NULL(sh.tasks);
+        FREE(sh.tasks);
         return 0;
     }
     if (nthreads > sh.ntasks) {
@@ -251,7 +251,7 @@ int process_files(const file_list *files, unsigned nthreads, log_stats *total)
     worker_ctx *workers = calloc(nthreads, sizeof(*workers));
     if (workers == NULL) {
         fprintf(stderr, "%s: out of memory\n", g_prog);
-        FREE_AND_NULL(sh.tasks);
+        FREE(sh.tasks);
         return -1;
     }
 
@@ -282,7 +282,7 @@ int process_files(const file_list *files, unsigned nthreads, log_stats *total)
         stats_free(&workers[i].stats);
     }
 
-    FREE_AND_NULL(workers);
-    FREE_AND_NULL(sh.tasks);
+    FREE(workers);
+    FREE(sh.tasks);
     return rc;
 }

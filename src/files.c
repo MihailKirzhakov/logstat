@@ -108,12 +108,12 @@ static int scan_dir(const char *dir, DIR *d, file_list *out)
             if (probe < 0) {
                 out->failed++;
             }
-            FREE_AND_NULL(path);
+            FREE(path);
             continue;
         }
         if (push_file(out, path, size) != 0) {
             fprintf(stderr, "%s: out of memory\n", g_prog);
-            FREE_AND_NULL(path);
+            FREE(path);
             return -1;
         }
     }
@@ -151,9 +151,9 @@ int files_collect(const char *dir, file_list *out)
 void files_free(file_list *list)
 {
     for (size_t i = 0; i < list->count; i++) {
-        FREE_AND_NULL(list->items[i].path);
+        FREE(list->items[i].path);
     }
-    FREE_AND_NULL(list->items);
+    FREE(list->items);
     list->count = 0;
     list->cap = 0;
 }

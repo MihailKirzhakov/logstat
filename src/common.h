@@ -3,7 +3,7 @@
 
 #include <stdlib.h>
 
-#define FREE_AND_NULL(p) \
+#define FREE(p) \
     do { \
         free(p); \
         (p) = NULL; \

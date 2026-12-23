@@ -67,7 +67,7 @@ static int grow(strmap *m)
         }
     }
     m->count = count;
-    FREE_AND_NULL(old);
+    FREE(old);
     return 0;
 }
 
@@ -91,10 +91,10 @@ void strmap_free(strmap *m)
 {
     if (m->slots != NULL) {
         for (size_t i = 0; i < m->cap; i++) {
-            FREE_AND_NULL(m->slots[i].key);
+            FREE(m->slots[i].key);
         }
     }
-    FREE_AND_NULL(m->slots);
+    FREE(m->slots);
     m->cap = 0;
     m->count = 0;
 }
@@ -139,7 +139,7 @@ int strmap_merge(strmap *dst, strmap *src)
         strmap_entry *d = find_slot(dst->slots, dst->cap, s->key, s->len, s->hash);
         if (d->key != NULL) {
             d->value += s->value;
-            FREE_AND_NULL(s->key);
+            FREE(s->key);
             src->count--;
             continue;
         }
